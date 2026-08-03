@@ -1,0 +1,633 @@
+# JARVIS Master Configuration
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║              J.A.R.V.I.S — MASTER CONFIGURATION FILE           ║
+# ║                     config.yaml  v2.0 EXTREME                   ║
+# ╚══════════════════════════════════════════════════════════════════╝
+# All values here can be overridden by .env or CLI flags.
+# Secrets (API keys, passwords) must go in .env — NEVER here.
+
+# ──────────────────────────────────────────────────────────────────
+#  CORE SYSTEM
+# ──────────────────────────────────────────────────────────────────
+system:
+  name: "JARVIS"
+  full_name: "Just A Rather Very Intelligent System"
+  version: "2.0.0"
+  build: "extreme"
+  author: "JARVIS Core Team"
+  log_level: "INFO"                # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  log_dir: "data/logs"
+  audit_log_dir: "data/audit_logs"
+  data_dir: "data"
+  timezone: "auto"                 # auto = detect from system, or e.g. "Asia/Kolkata"
+  language: "en"                   # Primary language
+  multi_language: true
+  debug_mode: false
+  performance_mode: "balanced"     # performance | balanced | eco
+  startup_sound: true
+  startup_briefing: true
+
+# ──────────────────────────────────────────────────────────────────
+#  MODES
+# ──────────────────────────────────────────────────────────────────
+modes:
+  available:
+    - full      # All features active
+    - cli       # Text only
+    - debug     # Verbose + no auth
+    - lite      # Minimal agents
+    - server    # Headless API mode
+  default: "full"
+
+# ──────────────────────────────────────────────────────────────────
+#  PERSONALITY & EMOTIONAL ENGINE
+# ──────────────────────────────────────────────────────────────────
+personality:
+  base_tone: "friendly"            # friendly | professional | casual | formal
+  humor_level: "moderate"          # none | light | moderate | high
+  empathy_level: "high"            # low | medium | high
+  proactivity: "high"              # low | medium | high
+  response_verbosity: "adaptive"   # brief | normal | detailed | adaptive
+  use_emojis: false
+  name_preference: "auto"          # auto = use user's real name from memory
+  language_adaptation: true        # Adapt tone to user's current mood
+
+emotion_detection:
+  enabled: true
+  sources:
+    text: true
+    voice: true
+    face: true
+    typing_speed: true
+    behavior: true
+  model: "distilroberta-base"      # Local emotion model
+  confidence_threshold: 0.65
+  update_interval_sec: 10
+
+# ──────────────────────────────────────────────────────────────────
+#  LLM CONFIGURATION
+# ──────────────────────────────────────────────────────────────────
+llm:
+  routing_strategy: "smart"        # smart | always_local | always_cloud | hybrid
+  fallback: "cloud"                # What to use if primary fails
+
+  local:
+    enabled: true
+    provider: "ollama"             # ollama | llamacpp | lmstudio
+    model: "llama3:8b"             # llama3:8b | llama3:70b | mistral | phi3
+    base_url: "http://localhost:11434"
+    context_window: 8192
+    temperature: 0.7
+    max_tokens: 2048
+    timeout_sec: 30
+    gpu_layers: -1                 # -1 = auto
+
+  cloud:
+    enabled: true
+    provider: "anthropic"          # anthropic | openai | google | groq
+    model: "claude-sonnet-4-20250514"
+    fallback_model: "gpt-4-turbo"
+    temperature: 0.7
+    max_tokens: 4096
+    timeout_sec: 30
+    retry_attempts: 3
+    retry_delay_sec: 2
+
+  multimodal:
+    enabled: true
+    vision_model: "claude-sonnet-4-20250514"
+    image_understanding: true
+    screen_analysis: true
+
+# ──────────────────────────────────────────────────────────────────
+#  MEMORY SYSTEM
+# ──────────────────────────────────────────────────────────────────
+memory:
+  enabled: true
+  encryption: true
+  encryption_algorithm: "AES-256-GCM"
+
+  short_term:
+    max_turns: 50
+    ttl_minutes: 60
+
+  long_term:
+    provider: "chroma"             # chroma | pinecone | weaviate | qdrant
+    persist_dir: "data/vectordb"
+    embedding_model: "all-MiniLM-L6-v2"
+    collection_name: "jarvis_memory"
+    max_entries: 100000
+    similarity_threshold: 0.75
+
+  task_memory:
+    max_active_tasks: 500
+    archive_completed: true
+    archive_after_days: 30
+
+  behavioral:
+    track_app_usage: true
+    track_typing_patterns: true
+    track_schedules: true
+    update_interval_min: 5
+
+  knowledge:
+    max_documents: 10000
+    chunk_size: 500
+    chunk_overlap: 50
+
+  relationship:
+    enabled: true
+    max_contacts: 1000
+
+  compression:
+    enabled: true
+    interval_min: 10
+    strategy: "summarize_oldest"   # summarize_oldest | cluster | importance_score
+
+  sync:
+    enabled: true
+    interval_min: 10
+    backup_enabled: true
+    backup_dir: "data/memory_backup"
+
+# ──────────────────────────────────────────────────────────────────
+#  VOICE & SPEECH
+# ──────────────────────────────────────────────────────────────────
+voice:
+  enabled: true
+
+  wake_word:
+    enabled: true
+    phrase: "hey jarvis"
+    sensitivity: 0.7               # 0.0 (strict) to 1.0 (loose)
+    engine: "pvporcupine"          # pvporcupine | snowboy | openwakeword
+    always_listening: true
+    noise_cancellation: true
+
+  stt:                             # Speech to Text
+    engine: "whisper"              # whisper | google | azure | deepgram
+    model: "large-v3"              # tiny | base | small | medium | large-v3
+    language: "auto"               # auto-detect
+    realtime_streaming: true
+    timeout_sec: 10
+    silence_timeout_sec: 2.0
+    min_confidence: 0.6
+    offline_mode: true
+
+  tts:                             # Text to Speech
+    engine: "elevenlabs"           # elevenlabs | coqui | pyttsx3 | azure | gtts
+    fallback_engine: "pyttsx3"     # Always-available offline fallback
+    voice_id: "jarvis_custom"
+    speed: 1.0
+    pitch: 1.0
+    emotion_adaptive: true        # Change tone with emotion
+    offline_mode: true
+
+  voice_cloning:
+    enabled: true
+    model: "coqui_xtts_v2"
+    sample_audio: "data/voice_samples/jarvis_voice.wav"
+
+  speaker_identification:
+    enabled: true
+    model: "resemblyzer"
+    known_speakers_dir: "data/speaker_profiles"
+    auto_enroll: false
+
+# ──────────────────────────────────────────────────────────────────
+#  VISION & SCREEN
+# ──────────────────────────────────────────────────────────────────
+vision:
+  enabled: true
+
+  webcam:
+    enabled: true
+    device_index: 0
+    resolution: [640, 480]
+    fps: 15
+
+  face_analysis:
+    enabled: true
+    detect_emotion: true
+    detect_fatigue: true
+    detect_attention: true
+    fatigue_threshold: 0.7
+    attention_check_interval_sec: 30
+
+  eye_tracking:
+    enabled: false                 # Requires dedicated hardware
+    device: "tobii"
+
+  gesture_control:
+    enabled: true
+    library: "mediapipe"
+    gestures:
+      wave_hello: "activate"
+      thumbs_up: "confirm"
+      thumbs_down: "cancel"
+      palm_open: "pause"
+
+  screen_reader:
+    enabled: true
+    ocr_engine: "tesseract"        # tesseract | easyocr | paddleocr
+    ocr_language: "eng"
+    ui_detection: true
+    detect_buttons: true
+    detect_text_fields: true
+    screenshot_interval_sec: 5
+
+# ──────────────────────────────────────────────────────────────────
+#  AGENTS
+# ──────────────────────────────────────────────────────────────────
+agents:
+  global:
+    timeout_sec: 30
+    max_retries: 3
+    parallel_execution: true
+    max_concurrent: 5
+
+  coding:
+    enabled: true
+    languages: ["python", "javascript", "typescript", "rust", "go", "java", "cpp", "sql"]
+    auto_debug: true
+    auto_format: true
+    github_integration: true
+    explain_code: true
+    test_generation: true
+    ide_integration: "vscode"
+
+  research:
+    enabled: true
+    max_sources: 10
+    fact_verification: true
+    deep_search: true
+    paper_summarization: true
+    web_search: true
+    news_aggregation: true
+    cache_results_min: 30
+
+  automation:
+    enabled: true
+    macro_recording: true
+    rpa_workflows: true
+    confirm_destructive: true      # Always ask before delete/format
+    require_auth_for: ["shutdown", "format", "delete_system_files"]
+    click_delay_ms: 100
+    type_delay_ms: 30
+
+  email:
+    enabled: true
+    auto_triage: true
+    draft_replies: true
+    schedule_send: true
+    smart_unsubscribe: true
+    providers: ["gmail", "outlook", "imap"]
+
+  calendar:
+    enabled: true
+    providers: ["google", "outlook", "apple"]
+    travel_time_aware: true
+    conflict_detection: true
+    smart_scheduling: true
+    reminder_advance_min: 15
+
+  health:
+    enabled: true
+    break_reminder_interval_min: 45
+    water_reminder_interval_min: 60
+    posture_check_interval_min: 30
+    eye_strain_check_min: 20
+    step_goal: 10000
+    sleep_goal_hours: 8
+
+  finance:
+    enabled: true
+    currency: "USD"                # Change to your currency
+    expense_tracking: true
+    budget_alerts: true
+    invoice_ocr: true
+    connect_bank: false           # Requires bank API setup
+
+  learning:
+    enabled: true
+    daily_goal_minutes: 30
+    spaced_repetition: true
+    quiz_generation: true
+    adaptive_difficulty: true
+    track_progress: true
+
+  creative:
+    enabled: true
+    image_generation: true
+    image_model: "stable-diffusion-xl"
+    image_output_dir: "data/creative/images"
+    video_summarization: true
+    music_generation: false        # Requires separate model
+    diagram_generation: true
+
+  social:
+    enabled: false                 # Set to true and configure tokens
+    platforms: ["twitter", "linkedin"]
+    monitor_mentions: true
+    draft_posts: true
+
+  devops:
+    enabled: true
+    monitor_servers: false
+    log_analysis: true
+    deploy_pipelines: false        # Requires pipeline config
+    require_auth: true
+
+  web:
+    enabled: true
+    browser: "chrome"              # chrome | firefox | edge
+    headless: false
+    auto_login: false              # Use saved credentials
+    block_ads: true
+    timeout_sec: 30
+
+  device:
+    enabled: true
+    phone_sync: false              # Requires phone app
+    smart_home: false              # Requires hub setup
+    wearable_sync: false
+
+  security:
+    enabled: true
+    threat_detection: true
+    phishing_detection: true
+    anomaly_detection: true
+
+# ──────────────────────────────────────────────────────────────────
+#  AUTOMATION / PC CONTROL
+# ──────────────────────────────────────────────────────────────────
+automation:
+  pyautogui:
+    failsafe: true                 # Move mouse to corner to abort
+    pause_between_actions: 0.1
+
+  file_manager:
+    confirm_delete: true
+    confirm_move: false
+    max_file_size_mb: 500
+    allowed_delete_paths:
+      - "~/Downloads"
+      - "~/Desktop"
+      - "~/Documents"
+    restricted_paths:
+      - "/System"
+      - "/Windows"
+      - "C:/Windows"
+
+  system:
+    allow_shutdown: true
+    allow_restart: true
+    require_confirm_shutdown: true
+    allow_registry_edit: false     # Windows registry — disabled by default
+
+  terminal:
+    enabled: true
+    shells: ["bash", "powershell", "cmd", "zsh"]
+    sandbox_mode: true             # Restrict dangerous commands
+    blocked_commands:
+      - "rm -rf /"
+      - "format c:"
+      - "del /f /s /q C:\\"
+
+# ──────────────────────────────────────────────────────────────────
+#  SECURITY
+# ──────────────────────────────────────────────────────────────────
+security:
+  auth_mode: "none"               # none | voice | face | pin | multi
+  require_auth_on_startup: false
+  session_timeout_min: 480        # 8 hours
+  max_failed_attempts: 5
+  lockout_duration_min: 30
+
+  voice_biometric:
+    enabled: false
+    model: "resemblyzer"
+    threshold: 0.85
+    enrollment_samples: 5
+
+  face_id:
+    enabled: false
+    model: "deepface"
+    threshold: 0.8
+
+  behavioral_biometrics:
+    enabled: false
+    typing_rhythm: true
+    mouse_dynamics: true
+
+  encryption:
+    memory: true
+    vault: true
+    algorithm: "AES-256-GCM"
+
+  privacy_mode:
+    enabled: false                 # Toggle to disable all logging
+    no_cloud: false
+    no_memory_persist: false
+
+  audit_logging:
+    enabled: true
+    log_all_commands: true
+    log_agent_actions: true
+    retention_days: 90
+
+# ──────────────────────────────────────────────────────────────────
+#  UI / INTERFACE
+# ──────────────────────────────────────────────────────────────────
+ui:
+  enabled: true
+  framework: "pyqt6"              # pyqt6 | electron | tkinter
+  theme: "dark_glass"             # dark_glass | light | minimal | neon
+  always_on_top: true
+  opacity: 0.92
+  position: "bottom_right"        # bottom_right | bottom_left | top_right | center
+  width: 420
+  height: 600
+  animations: true
+  hologram_effect: true
+  avatar:
+    enabled: true
+    style: "minimal_3d"           # minimal_3d | circle | text_only
+    animate_on_speak: true
+
+  dashboard:
+    enabled: true
+    widgets:
+      - productivity
+      - health
+      - calendar
+      - weather
+      - goals
+      - mood
+    refresh_interval_sec: 30
+
+  tray:
+    enabled: true
+    icon: "assets/icons/jarvis_tray.png"
+    minimize_to_tray: true
+
+  hotkeys:
+    activate: "ctrl+shift+j"
+    toggle_voice: "ctrl+shift+v"
+    screenshot: "ctrl+shift+s"
+    quick_note: "ctrl+shift+n"
+    show_dashboard: "ctrl+shift+d"
+
+# ──────────────────────────────────────────────────────────────────
+#  NOTIFICATIONS
+# ──────────────────────────────────────────────────────────────────
+notifications:
+  enabled: true
+  system_notifications: true
+  sound_alerts: true
+  urgency_sound: "assets/sounds/alert.wav"
+  normal_sound: "assets/sounds/notify.wav"
+  do_not_disturb: false
+  dnd_hours: ["22:00", "08:00"]   # DND from 10pm to 8am
+
+# ──────────────────────────────────────────────────────────────────
+#  SCHEDULER
+# ──────────────────────────────────────────────────────────────────
+scheduler:
+  enabled: true
+  backend: "apscheduler"
+  timezone: "auto"
+  daily_briefing:
+    enabled: true
+    time: "08:00"
+  weekly_summary:
+    enabled: true
+    day: "monday"
+    time: "09:00"
+  memory_backup:
+    enabled: true
+    interval_hours: 6
+
+# ──────────────────────────────────────────────────────────────────
+#  PLUGINS
+# ──────────────────────────────────────────────────────────────────
+plugins:
+  auto_load: true
+  plugins_dir: "plugins"
+  enabled:
+    - spotify
+    - weather
+    - smart_home     # Set to true if you have smart home devices
+    - whatsapp       # Requires setup
+    - telegram       # Requires setup
+    - stock_tracker
+  disabled:
+    - phone_sync     # Requires phone app install
+
+# ──────────────────────────────────────────────────────────────────
+#  CROSS-DEVICE
+# ──────────────────────────────────────────────────────────────────
+cross_device:
+  enabled: false                   # Set true after phone app setup
+  phone:
+    platform: "android"            # android | ios
+    notification_mirror: true
+    sms_from_pc: true
+    call_notify: true
+  multi_pc_sync:
+    enabled: false
+    sync_memory: true
+    sync_preferences: true
+  wearable:
+    enabled: false
+    provider: "fitbit"             # fitbit | garmin | apple_watch
+
+# ──────────────────────────────────────────────────────────────────
+#  CREATIVE
+# ──────────────────────────────────────────────────────────────────
+creative:
+  image_generation:
+    enabled: true
+    engine: "stable-diffusion-xl"
+    model_path: "models/sd_xl"
+    output_dir: "data/creative/images"
+    default_steps: 30
+    default_guidance: 7.5
+    use_gpu: true
+
+  video:
+    summarization: true
+    whisper_transcription: true
+
+  diagram:
+    enabled: true
+    engine: "mermaid"              # mermaid | graphviz | plantuml
+
+# ──────────────────────────────────────────────────────────────────
+#  LEARNING ENGINE
+# ──────────────────────────────────────────────────────────────────
+learning:
+  daily_goal_minutes: 30
+  sources:
+    youtube: true
+    coursera: true
+    github: true
+    wikipedia: true
+    arxiv: true
+  flashcard_algorithm: "sm2"       # SuperMemo 2 spaced repetition
+  quiz_difficulty: "adaptive"
+  track_progress: true
+  skill_map_update_interval_days: 7
+
+# ──────────────────────────────────────────────────────────────────
+#  FINANCE
+# ──────────────────────────────────────────────────────────────────
+finance:
+  currency: "USD"
+  budget_alerts: true
+  monthly_budget: 0               # Set your monthly budget
+  categories:
+    - "Food"
+    - "Transport"
+    - "Entertainment"
+    - "Utilities"
+    - "Health"
+    - "Education"
+    - "Shopping"
+    - "Other"
+  invoice_ocr: true
+  expense_log: "data/finance/expenses.json"
+
+# ──────────────────────────────────────────────────────────────────
+#  HARDWARE / PERFORMANCE
+# ──────────────────────────────────────────────────────────────────
+hardware:
+  monitor_cpu: true
+  monitor_gpu: true
+  monitor_ram: true
+  monitor_temp: true
+  alert_cpu_percent: 90
+  alert_ram_percent: 85
+  alert_temp_celsius: 85
+  use_gpu_for_llm: true
+  use_gpu_for_vision: true
+  use_gpu_for_tts: false
+
+# ──────────────────────────────────────────────────────────────────
+#  PATHS (relative to JARVIS root)
+# ──────────────────────────────────────────────────────────────────
+paths:
+  data: "data"
+  models: "models"
+  logs: "data/logs"
+  memory: "data/memory_store"
+  vectordb: "data/vectordb"
+  plugins: "plugins"
+  assets: "assets"
+  temp: "data/temp"
+  outputs: "data/outputs"
+  uploads: "data/uploads"
+  creative_output: "data/creative"
+  finance_data: "data/finance"
+  voice_profiles: "data/speaker_profiles"
+  user_profile: "data/user_profile.json"

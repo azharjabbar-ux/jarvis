@@ -1,0 +1,23 @@
+[Unit]
+Description=JARVIS AI System
+After=network-online.target sound.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=%h/JARVIS
+ExecStart=%h/JARVIS/.venv/bin/python %h/JARVIS/main.py --mode=full
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=jarvis
+Environment=DISPLAY=:0
+Environment=PULSE_RUNTIME_PATH=/run/user/1000/pulse
+EnvironmentFile=%h/JARVIS/.env
+
+[Install]
+WantedBy=default.target

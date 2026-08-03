@@ -1,0 +1,179 @@
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║             JARVIS v2.0 — Complete Requirements                          ║
+# ║  Install: pip install -r requirements.txt                                ║
+# ║  Minimum Python: 3.10+  |  Recommended: 3.11+                           ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+# ── CORE ASYNC & HTTP ────────────────────────────────────────────────────────
+asyncio-throttle>=1.0.2
+aiohttp>=3.9.0
+aiofiles>=23.2.1
+httpx>=0.27.0
+websockets>=12.0
+
+# ── LLM — CLOUD ──────────────────────────────────────────────────────────────
+anthropic>=0.30.0
+openai>=1.35.0
+google-generativeai>=0.7.0
+groq>=0.9.0
+
+# ── LLM — LOCAL ──────────────────────────────────────────────────────────────
+# Ollama: install separately → https://ollama.com
+# LlamaCpp: GPU build varies — see https://github.com/abetlen/llama-cpp-python
+# llama-cpp-python>=0.2.85        # Uncomment + build for GPU
+
+# ── VOICE / STT / TTS ────────────────────────────────────────────────────────
+openai-whisper>=20231117          # STT (Whisper)
+pyaudio>=0.2.14                   # Microphone input
+pyttsx3>=2.90                     # Offline TTS fallback
+gTTS>=2.5.0                       # Google TTS
+sounddevice>=0.4.7
+soundfile>=0.12.1
+pvporcupine>=3.0.2                # Wake word (needs Picovoice API key)
+# pvporcupine key: free tier at https://console.picovoice.ai
+
+# ── SPEECH PROCESSING ────────────────────────────────────────────────────────
+SpeechRecognition>=3.10.0
+faster-whisper>=1.0.0             # Faster local Whisper
+webrtcvad>=2.0.10                 # Voice activity detection
+noisereduce>=3.0.2                # Background noise removal
+
+# ── VISION / COMPUTER VISION ─────────────────────────────────────────────────
+opencv-python>=4.10.0
+Pillow>=10.3.0
+pytesseract>=0.3.10               # OCR (also needs Tesseract binary)
+mss>=9.0.1                        # Fast screen capture
+face-recognition>=1.3.0           # Face ID (needs cmake + dlib)
+# deepface>=0.0.93                # Alternative face recognition
+
+# ── PC AUTOMATION ────────────────────────────────────────────────────────────
+pyautogui>=0.9.54                 # Mouse + keyboard
+pynput>=1.7.6                     # Global keyboard/mouse listener
+pyperclip>=1.8.2                  # Clipboard
+screeninfo>=0.8.1                 # Multi-monitor detection
+# pycaw>=20240210                  # Windows volume control (Windows only)
+# win32gui                         # Included in pywin32 (Windows only)
+# pywin32>=306                     # Windows API (Windows only)
+
+# ── BROWSER AUTOMATION ───────────────────────────────────────────────────────
+playwright>=1.44.0
+# After install run: playwright install chromium
+
+# ── FILE HANDLING ────────────────────────────────────────────────────────────
+send2trash>=1.8.3                 # Safe delete (moves to trash)
+python-docx>=1.1.0                # Word documents
+openpyxl>=3.1.4                   # Excel files
+pdfplumber>=0.11.0                # PDF reading
+PyPDF2>=3.0.1                     # PDF fallback
+markdown>=3.6                     # Markdown to HTML
+WeasyPrint>=62.0                  # HTML to PDF
+
+# ── MEMORY / VECTOR DB ───────────────────────────────────────────────────────
+chromadb>=0.5.0                   # Local vector database
+sentence-transformers>=3.0.0      # Text embeddings
+numpy>=1.26.0
+scipy>=1.13.0
+
+# ── NLP / AI ─────────────────────────────────────────────────────────────────
+transformers>=4.42.0              # HuggingFace models
+torch>=2.3.0                      # PyTorch (CPU version)
+# torch>=2.3.0+cu121              # CUDA 12.1 GPU version — check https://pytorch.org
+tokenizers>=0.19.0
+accelerate>=0.31.0
+
+# ── FINE-TUNING ──────────────────────────────────────────────────────────────
+peft>=0.11.0                      # LoRA / QLoRA adapters
+datasets>=2.20.0                  # HuggingFace datasets
+# bitsandbytes>=0.43.0            # QLoRA 4-bit (Linux/CUDA only)
+
+# ── IMAGE GENERATION ─────────────────────────────────────────────────────────
+diffusers>=0.29.0                 # Stable Diffusion
+# stability-sdk>=0.8.4            # Stability AI (alternative)
+# For DALL-E: already in openai package above
+
+# ── AUDIO / MUSIC ────────────────────────────────────────────────────────────
+# audiocraft>=1.3.0               # MusicGen (requires torch + ffmpeg)
+# Install ffmpeg: https://ffmpeg.org/download.html (needed for video too)
+youtube-transcript-api>=0.6.2     # YouTube transcript extraction
+yt-dlp>=2024.5.27                 # YouTube download (for video summarizer)
+
+# ── CHARTS / DIAGRAMS ────────────────────────────────────────────────────────
+matplotlib>=3.9.0
+plotly>=5.22.0
+yfinance>=0.2.40                  # Stock data
+# pynvml>=11.5.0                  # GPU monitoring (NVIDIA only)
+
+# ── PLUGINS ──────────────────────────────────────────────────────────────────
+spotipy>=2.24.0                   # Spotify API
+# youtube-search-python>=1.6.6    # YouTube search
+# garminconnect>=0.2.9            # Garmin wearable
+# resemblyzer>=0.1.4              # Voice biometrics (speaker embeddings)
+
+# ── NOTIFICATIONS / PHONE ────────────────────────────────────────────────────
+twilio>=9.2.0                     # WhatsApp + SMS
+pushbullet.py>=0.12.0             # Phone bridge
+# wakeonlan>=3.1.0                # Wake-on-LAN for Smart TV
+
+# ── SMART HOME ───────────────────────────────────────────────────────────────
+# phue>=1.1                       # Philips Hue direct
+# home-assistant-api>=4.0.0       # HA alternative client
+
+# ── SECURITY ─────────────────────────────────────────────────────────────────
+cryptography>=42.0.8              # AES-256 encryption
+keyring>=25.2.1                   # System keyring
+pyotp>=2.9.0                      # TOTP / 2FA generation
+bcrypt>=4.1.3                     # Password hashing
+
+# ── SYSTEM ───────────────────────────────────────────────────────────────────
+psutil>=6.0.0                     # System monitoring
+pyyaml>=6.0.1                     # Config file parsing
+python-dotenv>=1.0.1              # .env file loading
+schedule>=1.2.2                   # Simple scheduling
+apscheduler>=3.10.4               # Advanced scheduling
+watchdog>=4.0.1                   # File system watcher (hot-reload)
+
+# ── DATABASE ─────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.31                # ORM for local database
+aiosqlite>=0.20.0                 # Async SQLite
+
+# ── WEB / API CLIENTS ────────────────────────────────────────────────────────
+requests>=2.32.3                  # Sync HTTP (legacy compat)
+beautifulsoup4>=4.12.3            # HTML parsing / web scraping
+lxml>=5.2.2                       # Fast XML/HTML parser
+
+# ── UI ───────────────────────────────────────────────────────────────────────
+PyQt6>=6.7.0                      # Main GUI
+# PyQt6-WebEngine>=6.7.0          # Web view in Qt (optional)
+# pystray>=0.19.5                 # System tray fallback (non-Qt)
+
+# ── TESTING ──────────────────────────────────────────────────────────────────
+pytest>=8.2.0
+pytest-asyncio>=0.23.7
+pytest-cov>=5.0.0
+pytest-mock>=3.14.0
+
+# ── DEVELOPMENT / UTILS ──────────────────────────────────────────────────────
+rich>=13.7.1                      # Beautiful terminal output
+click>=8.1.7                      # CLI interface
+colorlog>=6.8.2                   # Colored logging
+tenacity>=8.5.0                   # Retry library
+
+# ── SCREEN BRIGHTNESS ────────────────────────────────────────────────────────
+screen-brightness-control>=0.23.0
+
+# ── OCR / INVOICES ───────────────────────────────────────────────────────────
+# Install Tesseract binary separately:
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki
+#   macOS:   brew install tesseract
+#   Linux:   sudo apt install tesseract-ocr
+
+# ── QUICK INSTALL GROUPS ─────────────────────────────────────────────────────
+# Minimum (text-only, no GUI, no voice):
+#   pip install anthropic openai python-dotenv pyyaml httpx aiohttp psutil chromadb
+#
+# Standard (most features, no GPU):
+#   pip install -r requirements.txt
+#
+# Full GPU (fine-tuning, local SD, fast Whisper):
+#   pip install torch==2.3.0+cu121 --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
