@@ -165,29 +165,72 @@ JARVIS/
 
 ## 🚀 INSTALLATION
 
+### Laptop app (GUI + voice) — recommended for your PC
+
+This is the profile for running JARVIS as a desktop companion on Windows, macOS, or Linux (floating UI, mic, screen/PC control). It is separate from the headless Cloud Agent profile.
+
+```bash
+# macOS / Linux
+git clone https://github.com/azharjabbar-ux/jarvis.git
+cd jarvis
+bash scripts/setup_laptop.sh
+source .venv/bin/activate
+# Edit .env — set ANTHROPIC_API_KEY or OPENAI_API_KEY
+bash scripts/start_jarvis.sh --mode full
+```
+
+```powershell
+# Windows
+git clone https://github.com/azharjabbar-ux/jarvis.git
+cd jarvis
+scripts\setup_laptop.bat
+.venv\Scripts\activate
+# Edit .env — set ANTHROPIC_API_KEY or OPENAI_API_KEY
+scripts\start_jarvis.bat --mode full
+```
+
+What this installs: `requirements-desktop.txt` (PyQt6 UI, voice stack, OpenCV/OCR, PC automation, cloud LLMs, memory/security). It skips heavy GPU stacks (torch / Whisper local / chromadb / SD-XL / face-recognition); add `requirements.txt` later if you need those.
+
+Check readiness anytime:
+
+```bash
+python scripts/check_laptop_env.py
+```
+
+| Profile | File | Use when |
+|---------|------|----------|
+| **Laptop app** | `requirements-desktop.txt` | Your PC with display + mic |
+| **Full GPU workstation** | `requirements.txt` | Local Whisper, vectors, SD-XL, fine-tuning |
+| **Cloud Agent (headless)** | `.cursor/requirements-core.txt` | Cursor Cloud VMs (CLI only) |
+
+### Manual / full workstation install
+
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/jarvis.git
+git clone https://github.com/azharjabbar-ux/jarvis.git
 cd jarvis
 ```
 
 ### 2. Create Python Virtual Environment
 ```bash
 # Windows
-python -m venv venv
-venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate
 
 # macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 ### 3. Install Dependencies
 ```bash
-# CPU only
+# Laptop GUI + voice (lighter)
+pip install -r requirements-desktop.txt
+
+# Full stack (CPU)
 pip install -r requirements.txt
 
-# With CUDA GPU support (recommended)
+# Full stack with CUDA GPU support
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
 ```
 
