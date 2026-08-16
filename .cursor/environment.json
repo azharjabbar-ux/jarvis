@@ -1,0 +1,4 @@
+{
+  "name": "JARVIS (headless core)",
+  "install": "bash .cursor/install.sh"
+}
